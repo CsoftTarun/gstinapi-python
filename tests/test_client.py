@@ -9,6 +9,7 @@ from gstinapi import (
     InsufficientCredits,
     InvalidFormat,
     NotFound,
+    ProviderUnavailable,
     RateLimited,
     gstin_checksum,
     is_valid_gstin,
@@ -98,6 +99,30 @@ class TestClient(unittest.TestCase):
         with patch("urllib.request.urlopen", side_effect=flaky):
             self.assertTrue(client.lookup(VALID)["success"])
         self.assertEqual(len(calls), 2)
+
+    def test_retries_503_then_succeeds(self):
+        calls = []
+
+        def flaky(*a, **k):
+            calls.append(1)
+            if len(calls) == 1:
+                return fail(503, {"error": "provider down"})()
+            return _Response(json.dumps({"success": True}).encode())
+
+        client = GstinApi(api_key="gak_x", retries=2)
+        with patch("urllib.request.urlopen", side_effect=flaky):
+            self.assertTrue(client.lookup(VALID)["success"])
+        self.assertEqual(len(calls), 2)
+
+    def test_persistent_503_is_provider_unavailable(self):
+        client = GstinApi(api_key="gak_x", retries=1)
+        with patch(
+            "urllib.request.urlopen", side_effect=fail(503, {"error": "provider down"})
+        ) as mock:
+            with self.assertRaises(ProviderUnavailable) as ctx:
+                client.lookup(VALID)
+        self.assertEqual(ctx.exception.status, 503)
+        self.assertEqual(mock.call_count, 2)
 
     def test_does_not_retry_402(self):
         client = GstinApi(api_key="gak_x", retries=3)

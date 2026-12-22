@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import Any, Iterable
 
 BASE_URL = "https://www.gstinapi.in"
-USER_AGENT = "gstinapi-python/1.1.0 (+https://www.gstinapi.in)"
+USER_AGENT = "gstinapi-python/1.1.1 (+https://www.gstinapi.in)"
 GSTIN_RE = re.compile(r"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$")
 _ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
@@ -32,7 +32,7 @@ def _include_query(include: str | None) -> str:
 
 
 # Only these are worth repeating. A 402 will not become a 200 by asking again.
-_RETRYABLE = frozenset({429, 502})
+_RETRYABLE = frozenset({429, 502, 503})
 
 
 class GstinError(Exception):
@@ -86,6 +86,7 @@ ERROR_CODES: dict[int, type[GstinError]] = {
     404: NotFound,
     429: RateLimited,
     502: ProviderUnavailable,
+    503: ProviderUnavailable,
 }
 
 
