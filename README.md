@@ -23,7 +23,7 @@ print(result["data"]["status"])       # Active
 print(result["credits_remaining"])    # 9
 ```
 
-Get an API key at [gstinapi.in/register](https://www.gstinapi.in/register) — every account gets up to 100 free lookups, no card required.
+Get an API key at [gstinapi.in/register](https://www.gstinapi.in/register) — every account gets up to 75 free lookups (10 on signup, 65 more across three setup steps), no card required, and they never expire.
 
 ## Why use this instead of calling the API directly
 
@@ -170,6 +170,10 @@ df["gst_status"] = df["gstin"].map(lambda g: results[g].data["data"]["status"] i
 ## Keep your key on the server
 
 The API key is a credential: anyone holding it can spend your credits. Read it from an environment variable — never commit it, and never ship it in client-side code.
+
+## More than GSTIN lookup
+
+This library wraps the GSTIN lookup. The same API key also works on the rest of the gstinapi.in REST API: PAN to GSTIN search, return filing history, vendor monitoring with webhooks, bulk Excel verification, HSN/SAC lookup, e-way bill and e-invoice generation, GSTR-1 and GSTR-3B filing, and GSTR-2A/2B fetch with purchase register reconciliation. See the [API documentation](https://www.gstinapi.in/docs).
 
 ## Links
 
