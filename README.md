@@ -23,7 +23,9 @@ print(result["data"]["status"])       # Active
 print(result["credits_remaining"])    # 9
 ```
 
-Get an API key at [gstinapi.in/register](https://www.gstinapi.in/register) — every account gets up to 75 free lookups (10 on signup, 65 more across three setup steps), no card required, and they never expire.
+Get an API key at [gstinapi.in/register](https://www.gstinapi.in/register). 75 free credits, no card required. 25 more with your first pack. Credits never expire.
+
+gstinapi.in is a GST API for India: GSTIN verification, PAN to GSTIN search, return filing history, vendor monitoring, bulk Excel verification, e-way bill, e-invoice, HSN/SAC lookup, GSTR-1 and GSTR-3B filing, the GSTR-2B ITC statement and purchase register reconciliation. This library wraps the GSTIN lookup; the same key works on the rest of the REST API.
 
 ## Why use this instead of calling the API directly
 
@@ -173,11 +175,14 @@ The API key is a credential: anyone holding it can spend your credits. Read it f
 
 ## More than GSTIN lookup
 
-This library wraps the GSTIN lookup. The same API key also works on the rest of the gstinapi.in REST API: PAN to GSTIN search, return filing history, vendor monitoring with webhooks, bulk Excel verification, HSN/SAC lookup, e-way bill and e-invoice generation, GSTR-1 and GSTR-3B filing, and GSTR-2A/2B fetch with purchase register reconciliation. See the [API documentation](https://www.gstinapi.in/docs).
+This library wraps the GSTIN lookup. The same API key also works on the rest of the gstinapi.in REST API: PAN to GSTIN search, return filing history, vendor monitoring with webhooks, bulk Excel verification, e-way bill and e-invoice generation, HSN/SAC lookup, GSTR-1 and GSTR-3B filing, the GSTR-2B ITC statement (and GSTR-2A), and purchase register reconciliation against GSTR-2B. See the [API documentation](https://www.gstinapi.in/docs).
 
 ## Links
 
 - [API documentation](https://www.gstinapi.in/docs)
+- [Facts](https://www.gstinapi.in/facts): who runs the service, usage counts with their date, pricing, free tier, rate limit
+- [Status page](https://www.gstinapi.in/status)
+- [MCP server](https://www.npmjs.com/package/gstinapi-mcp) for Claude and other MCP clients: `npx -y gstinapi-mcp`
 - [Free GST number search](https://www.gstinapi.in/gst-number-search)
 - [Pricing](https://www.gstinapi.in/pricing)
 - [E-way bill and e-invoice API](https://www.gstinapi.in/e-way-bill-api): every call explained, with [error codes](https://www.gstinapi.in/e-way-bill-api-errors)

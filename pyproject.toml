@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gstinapi"
 version = "1.1.1"
-description = "GSTIN verification for Python — look up any Indian GST number: legal name, status, taxpayer type, address. Client for gstinapi.in, whose API also covers PAN search, e-way bill, e-invoice, return filing and vendor monitoring."
+description = "Python client for gstinapi.in, a GST API for India: GSTIN verification, PAN to GSTIN search, return filing history, vendor monitoring, bulk Excel verification, e-way bill, e-invoice, HSN/SAC lookup, GSTR-1 and GSTR-3B filing, GSTR-2B ITC statement and purchase register reconciliation. This library wraps the GSTIN lookup."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
