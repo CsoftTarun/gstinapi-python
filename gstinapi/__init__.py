@@ -15,7 +15,7 @@ from .client import (
     is_valid_gstin,
 )
 
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 
 __all__ = [
     "GstinApi",
